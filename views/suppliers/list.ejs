@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Suppliers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-4">
+        <h2 class="mb-3">Danh sách nhà cung cấp</h2>
+
+        <!-- Form thêm nhà cung cấp -->
+        <form method="POST" action="/suppliers/add" class="card p-3 mb-4">
+            <h5>Thêm nhà cung cấp mới</h5>
+            <div class="mb-2">
+                <input type="text" name="name" placeholder="Tên nhà cung cấp" class="form-control" required>
+            </div>
+            <div class="mb-2">
+                <input type="text" name="address" placeholder="Địa chỉ" class="form-control" required>
+            </div>
+            <div class="mb-2">
+                <input type="text" name="phone" placeholder="Số điện thoại" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Thêm</button>
+        </form>
+
+        <!-- Bảng danh sách nhà cung cấp -->
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Tên</th>
+                    <th>Địa chỉ</th>
+                    <th>Số điện thoại</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% suppliers.forEach((s, index) => { %>
+                    <tr>
+                        <td>
+                            <%= index + 1 %>
+                        </td>
+                        <td>
+                            <%= s.name %>
+                        </td>
+                        <td>
+                            <%= s.address %>
+                        </td>
+                        <td>
+                            <%= s.phone %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+
+        <a href="/products" class="btn btn-success">Xem sản phẩm</a>
+    </div>
+</body>
+
+</html>
